@@ -149,9 +149,6 @@ a{color:var(--tc)}
 .rec i{width:7px;height:7px;border-radius:50%;background:#e5484d;animation:recBlink 1.6s ease-in-out infinite}
 @keyframes recBlink{50%{opacity:.22}}
 @media (prefers-reduced-motion:reduce){.rec i{animation:none}}
-.stat{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis}
-.stat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hd-mute);flex:none}
-.stat[data-s="work"]::before{background:#e5484d}.stat[data-s="free"]::before{background:#3fae6a}
 .lang{display:flex;align-items:center;margin-left:12px;flex:none}
 .lang button{height:22px;padding:0 5px;border-radius:3px;font:600 11.5px var(--f-hdr);letter-spacing:.03em;color:var(--hd-mute)}
 .lang button:hover{background:var(--hd-hover);color:var(--hd-fg)}
@@ -192,8 +189,6 @@ a{color:var(--tc)}
 .cd-b.pri:hover{background:color-mix(in srgb,#fff 12%,var(--accent-fill))}
 @media (max-width:900px){.cd-b{height:36px}}
 /* шапка на ≤1000: статус прячется; на ≤900: меню схлопываются в кнопку */
-@media (max-width:1000px){.stat{display:none}}
-@media (min-width:641px) and (max-width:900px){.stat{display:inline-flex}}
 
 /* workspace grid */
 /* ≥1200: инспектор | монитор+таймлайн | проект (бин) колонкой справа, как в Premiere */
@@ -232,7 +227,6 @@ button.tab:not(.on):hover{color:var(--fg)}
   .hlive{gap:9px}
   .lang{margin-left:8px}
 }
-@media (max-width:640px){.stat{display:none!important}}
 @media (max-width:430px){.hlive{gap:7px}.lang{margin-left:4px}.lang button{padding:0 4px}}
 
 /* inspector */
@@ -793,7 +787,6 @@ html.cine .p-program.live{box-shadow:0 0 40px 2px color-mix(in srgb, var(--accen
     <button class="mm-btn" id="mmBtn" aria-haspopup="true" aria-expanded="false" aria-controls="msheet"></button>
     <div class="hlive">
       <span class="rec" aria-hidden="true"><i></i>REC</span>
-      <span class="stat" id="stat" data-s="free"></span>
     </div>
     <div class="lang" role="group" aria-label="Язык / Language"><button data-lang="ru" aria-pressed="true">RU</button><span class="lsep" aria-hidden="true">|</span><button data-lang="en" aria-pressed="false">EN</button></div>
     <button class="theme-tg" id="themeBtn" title="Светлая тема" aria-label="Светлая тема">
@@ -1138,7 +1131,6 @@ Object.assign(UI.ru, {
   miAbout: "Обо мне", miCv: "Скачать резюме", miSecret: "🤫 Секреты…", miSecretTip: "Ищи сам",
   cdTitle: "Сохранить изменения в «{p}» перед закрытием?", cdText: "Если не сохранить, изменения будут потеряны.", cdNo: "Не сохранять", cdCancel: "Отмена", cdSave: "Сохранить",
   tSaved: "Проект сохранён", tNoClose: "Закрыть портфолио нельзя 🙂", tNoMin: "Свернуть не получится — это портфолио 🙂", tNoFs: "Полноэкранный режим здесь недоступен",
-  stWork: "Геннадий сейчас: на монтаже", stFree: "Геннадий сейчас: на связи", stSleep: "Геннадий сейчас: спит 😴", tzMsk: "МСК"
 });
 Object.assign(UI.en, {
   tlClose: "Close project", tlMin: "Minimise", tlFull: "Full screen", menuAria: "Menu",
@@ -1150,7 +1142,6 @@ Object.assign(UI.en, {
   miAbout: "About me", miCv: "Download CV", miSecret: "🤫 Secrets…", miSecretTip: "Find them yourself",
   cdTitle: "Save changes to “{p}” before closing?", cdText: "Your changes will be lost if you don’t save them.", cdNo: "Don’t Save", cdCancel: "Cancel", cdSave: "Save",
   tSaved: "Project saved", tNoClose: "Can't close a portfolio 🙂", tNoMin: "Can't minimise — it's a portfolio 🙂", tNoFs: "Full screen isn't available here",
-  stWork: "Gennady is: editing", stFree: "Gennady is: available", stSleep: "Gennady is: asleep 😴", tzMsk: "MSK"
 });
 let lang = (() => {
   if (/^#?en$/i.test(location.hash)) return "en";
@@ -2267,7 +2258,6 @@ function renderChrome() {
   $("#projName").textContent = CFG.project;
   $("#cdTitle").textContent = L("cdTitle").replace("{p}", CFG.project + ".prproj");
   if (openI >= 0) fillDrop(); if (sheetOpen) fillSheet();
-  tickLive();
 }
 function fillDrop() {
   const d = menuDefs()[openI]; mdrop.textContent = ""; mdrop.setAttribute("aria-label", L(d.k)); d.items.forEach(x => mdrop.append(miEl(x)));
@@ -2350,15 +2340,6 @@ addEventListener("keydown", e => {
 }, true);
 
 /* ---------- живая строка: REC, московское время, чем занят Геннадий ---------- */
-const mskFmt = (() => { try { return new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Moscow", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }); } catch { return null; } })();
-function tickLive() {
-  if (!mskFmt) return;
-  const p = {}; mskFmt.formatToParts(new Date()).forEach(x => p[x.type] = x.value);
-  const h = +p.hour, wd = !/^(Sat|Sun)$/.test(p.weekday);
-  const s = wd && h >= 10 && h < 19 ? "work" : h >= 8 && h < 23 ? "free" : "sleep", st = $("#stat");
-  st.dataset.s = s; st.textContent = L(s === "work" ? "stWork" : s === "free" ? "stFree" : "stSleep");
-}
-setInterval(tickLive, 1000);
 
 applyLang(lang, false); applyTheme(ui, false); setTime(0); requestAnimationFrame(frame);
 slideThumb($(".insp-tabgroup"), ".tab.on");
