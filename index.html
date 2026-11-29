@@ -116,48 +116,92 @@ a{color:var(--tc)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 
-/* menubar */
+/* menubar: заголовок окна macOS + строка меню Premiere Pro, плоско и плотно */
+:root{--f-hdr:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  --hd-tb:#2b2c30;--hd-mb:#1f2024;--hd-line:#0b0c0e;--hd-line2:#393b41;--hd-fg:#c9ccd3;--hd-mute:#8d919b;--hd-hover:rgba(255,255,255,.09);--hd-menu:#2c2d32;--hd-sep:#44464d}
+:root[data-ui="light"]{--hd-tb:#dfe2e8;--hd-mb:#eef0f4;--hd-line:#b4bbc8;--hd-line2:#c6cbd5;--hd-fg:#23262d;--hd-mute:#5d6471;--hd-hover:rgba(0,0,0,.07);--hd-menu:#f8f9fb;--hd-sep:#d3d7df}
 /* шапка во всю ширину экрана, без полос по краям */
-.menubar{margin-left:calc(-1 * var(--gl));margin-right:calc(-1 * var(--gr));padding-left:var(--gl);padding-right:var(--gr);position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
-  background:color-mix(in srgb, var(--bg) 94%, transparent);padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menubar{margin-left:calc(-1 * var(--gl));margin-right:calc(-1 * var(--gr));padding:0 var(--gr) 0 var(--gl);position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--hd-mb);border-bottom:1px solid var(--hd-line);margin-bottom:6px;font:12.5px/1.2 var(--f-hdr);color:var(--hd-fg)}
+.titlebar{position:relative;height:28px;display:flex;align-items:center;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));padding:0 var(--gr) 0 calc(var(--gl) + 2px);background:var(--hd-tb);border-bottom:1px solid var(--hd-line2)}
+.traffic{display:flex;gap:8px;position:relative;z-index:1}
+.tlt{position:relative;width:12px;height:12px;border-radius:50%;padding:0;display:grid;place-items:center;color:rgba(0,0,0,.6);border:.5px solid rgba(0,0,0,.28)}
+.tlt::after{content:"";position:absolute;inset:-6px -3px}
+.tlt svg{width:8px;height:8px;opacity:0;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.traffic:hover .tlt svg,.tlt:focus-visible svg{opacity:1}
+.tlt-r{background:#ff5f57}.tlt-y{background:#febc2e}.tlt-g{background:#28c840}
+.tb-title{position:absolute;left:84px;right:84px;text-align:center;color:var(--hd-mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none;pointer-events:none}
+.mbar{position:relative;height:32px;display:flex;align-items:center;gap:0}
 /* пасхалка: логотип по клику делает несколько оборотов и звенит */
 .logo{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .logo.spin{animation:logoSpin 1.3s cubic-bezier(.2,.75,.25,1)}
 @keyframes logoSpin{0%{transform:rotate(0) scale(1)}15%{transform:rotate(90deg) scale(1.18)}100%{transform:rotate(1080deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.logo.spin{animation:none}}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.logo{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line-2);
-  font:600 11px var(--f-display);color:var(--tc)}
-.proj{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.proj b{color:var(--fg);font-weight:500}
-.workspaces{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-.workspaces a{white-space:nowrap;flex:none;color:var(--mute);text-decoration:none;padding:5px 12px;border-radius:999px;position:relative;font-size:12.5px}
-.workspaces a:hover{color:var(--fg);background:var(--panel)}
-.workspaces a.on{color:var(--fg)}
-.workspaces a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-11px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
-.fmt{color:var(--dim);font-size:11px}
-.lang{display:flex;align-items:center;gap:2px;padding:4px 4px 4px 10px;border-radius:999px;flex:none;
-  background:color-mix(in srgb, var(--accent) 14%, var(--panel));border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent), 0 4px 18px color-mix(in srgb, var(--accent) 25%, transparent)}
-.theme-tg{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--tc);
-  background:color-mix(in srgb, var(--accent) 14%, var(--panel));border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent)}
-.theme-tg:hover{background:color-mix(in srgb, var(--accent) 24%, var(--panel))}
-.theme-tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.logo{flex:none;width:22px;height:22px;border-radius:4px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line-2);
+  font:600 9px var(--f-display);color:var(--tc);margin-right:6px}
+.menus{display:flex;align-items:center;min-width:0}
+.mt,.mm-btn{height:24px;padding:0 9px;border-radius:3px;color:var(--hd-fg);font:inherit;white-space:nowrap}
+.mt:hover,.mm-btn:hover{background:var(--hd-hover)}
+.mt[aria-expanded="true"],.mm-btn[aria-expanded="true"]{background:var(--accent-fill);color:#fff}
+.mm-btn{display:none;padding:0 8px;max-width:40vw;overflow:hidden;text-overflow:ellipsis}
+.hlive{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--hd-mute);font-size:11.5px;min-width:0;padding-left:10px}
+.rec{display:inline-flex;align-items:center;gap:5px;font:600 10.5px var(--f-mono);letter-spacing:.06em;color:#ec5a5f}
+.rec i{width:7px;height:7px;border-radius:50%;background:#e5484d;animation:recBlink 1.6s ease-in-out infinite}
+@keyframes recBlink{50%{opacity:.22}}
+@media (prefers-reduced-motion:reduce){.rec i{animation:none}}
+.clock{font:11px var(--f-mono);color:var(--hd-fg);white-space:nowrap}
+.clock .msk{color:var(--hd-mute)}
+.stat{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis}
+.stat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hd-mute);flex:none}
+.stat[data-s="work"]::before{background:#e5484d}.stat[data-s="free"]::before{background:#3fae6a}
+.lang{display:flex;align-items:center;margin-left:12px;flex:none}
+.lang button{height:22px;padding:0 5px;border-radius:3px;font:600 11.5px var(--f-hdr);letter-spacing:.03em;color:var(--hd-mute)}
+.lang button:hover{background:var(--hd-hover);color:var(--hd-fg)}
+.lang button[aria-pressed="true"]{color:var(--fg);font-weight:700}
+.lang .lsep{color:var(--hd-sep);font-size:11px;user-select:none}
+.theme-tg{flex:none;width:24px;height:24px;margin-left:4px;border-radius:3px;display:grid;place-items:center;color:var(--hd-mute)}
+.theme-tg:hover{background:var(--hd-hover);color:var(--hd-fg)}
+.theme-tg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .theme-tg .i-moon{fill:currentColor;stroke:none}
 .theme-tg .i-moon{display:none}
 :root[data-ui="light"] .theme-tg .i-sun{display:none}
 :root[data-ui="light"] .theme-tg .i-moon{display:block}
-.lang svg{width:16px;height:16px;fill:none;stroke:var(--tc);stroke-width:1.4;margin-right:4px;flex:none}
-.lang button{font:700 13px var(--f-ui);letter-spacing:.04em;min-width:44px;height:30px;padding:0 12px;border-radius:999px;color:var(--fg);opacity:.7;transition:background .15s,opacity .15s}
-.lang button[aria-pressed="true"]{background:var(--accent-fill);color:#fff;opacity:1;box-shadow:0 2px 8px color-mix(in srgb, var(--accent) 45%, transparent)}
-.lang button:not([aria-pressed="true"]):hover{opacity:1;background:color-mix(in srgb, var(--accent) 22%, transparent)}
+/* выпадающие меню */
+.mdrop,.msheet{position:absolute;z-index:3;background:var(--hd-menu);border:1px solid var(--hd-sep);overflow:auto;overscroll-behavior:contain}
+.mdrop{min-width:250px;max-width:min(400px,calc(100vw - 8px));max-height:calc(100dvh - 90px);padding:4px;border-radius:4px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.mi{display:flex;align-items:center;gap:8px;width:100%;min-height:24px;padding:3px 10px 3px 24px;border-radius:3px;text-align:left;color:var(--hd-fg);position:relative;text-decoration:none;font:inherit;cursor:default}
+.mi .ck{position:absolute;left:8px;font-size:11px}
+.mi .k{margin-left:auto;padding-left:22px;font:11px var(--f-mono);color:var(--hd-mute);white-space:nowrap}
+.mi:not(.dis):hover,.mi:not(.dis):focus{background:var(--accent-fill);color:#fff;outline:none}
+.mi:not(.dis):hover .k,.mi:not(.dis):focus .k{color:rgba(255,255,255,.78)}
+.mi.dis{color:var(--hd-mute);opacity:.6}
+.msep{height:1px;background:var(--hd-sep);margin:4px 6px}
+.mlab{padding:5px 10px 2px 24px;font-size:11px;color:var(--hd-mute)}
+.msheet{left:0;right:0;top:100%;max-height:calc(100dvh - 76px);padding:2px var(--gl) 12px;border-width:0 0 1px;box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.msheet h3{margin:0;padding:12px 8px 4px;font:600 11px var(--f-hdr);letter-spacing:.07em;text-transform:uppercase;color:var(--hd-mute)}
+.msheet .mi{min-height:40px;padding:0 8px 0 30px;font-size:14px}
+.msheet .mi .ck{left:10px;font-size:13px}
+.msheet .mlab{padding-left:30px}
+/* окно «Сохранить изменения?» */
+.cd-win{width:min(440px,100%);background:var(--panel);border:1px solid var(--line-2);border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.45);padding:18px 18px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font:13px/1.45 var(--f-hdr)}
+.cd-ic{grid-row:1/3;width:40px;height:40px;border-radius:6px;background:#00005b;color:#9999ff;font:700 17px var(--f-hdr);display:grid;place-items:center;letter-spacing:-.02em}
+.cd-win h2{margin:0;font:600 13.5px/1.4 var(--f-hdr)}
+.cd-win p{margin:0;color:var(--mute);font-size:12.5px}
+.cd-btns{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.cd-b{height:28px;padding:0 14px;border-radius:4px;background:var(--panel-2);border:1px solid var(--line-2);font:12.5px var(--f-hdr);color:var(--fg)}
+.cd-b:hover{background:color-mix(in srgb,var(--fg) 10%,var(--panel-2))}
+.cd-b.pri{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
+.cd-b.pri:hover{background:color-mix(in srgb,#fff 12%,var(--accent-fill))}
+@media (max-width:900px){.cd-b{height:36px}}
+/* шапка на ≤1000: статус прячется; на ≤900: меню схлопываются в кнопку */
+@media (max-width:1000px){.stat{display:none}}
+@media (min-width:641px) and (max-width:900px){.stat{display:inline-flex}}
 
 /* workspace grid */
 /* ≥1200: инспектор | монитор+таймлайн | проект (бин) колонкой справа, как в Premiere */
 .ws{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr) minmax(240px,300px);grid-template-areas:"insp mid bin";gap:8px;align-items:start}
 .p-inspector{grid-area:insp}.col-r{grid-area:mid}.p-bin{grid-area:bin}
-.panel.p-bin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 72px)}
+.panel.p-bin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);max-height:calc(100vh - 82px)}
 .p-bin .bin{grid-template-columns:repeat(2,minmax(0,1fr));overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
 @media (max-width:1199px){
   .ws{grid-template-columns:minmax(280px,340px) minmax(0,1fr);grid-template-areas:"insp mid" "insp bin"}
@@ -183,14 +227,15 @@ button.tab:not(.on):hover{color:var(--fg)}
   .p-inspector,.col-r,.p-bin{grid-area:auto}
   .col-r{display:contents}
   .p-program{order:1}.p-bin{order:2}.p-inspector{order:3}.p-timeline{order:4}.p-scopes{order:5}
-  .fmt{display:none}
-  .menubar{gap:8px 16px}
-  .workspaces{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;order:3}
-  .brand{flex:1}
-  .lang{order:2}
-  .theme-tg{order:2;width:36px;height:36px}
-  .workspaces a.on::after{bottom:-6px}
+  .menus{display:none}
+  .mm-btn{display:inline-flex;align-items:center}
+  .tb-long{display:none}
+  .tb-title{left:70px;right:70px;font-size:11px}
+  .hlive{gap:9px}
+  .lang{margin-left:8px}
 }
+@media (max-width:640px){.stat{display:none!important}}
+@media (max-width:430px){.clock .msk{display:none}.hlive{gap:7px}.lang{margin-left:4px}.lang button{padding:0 4px}}
 
 /* inspector */
 .insp{padding:10px 0 14px;overflow:auto}
@@ -385,9 +430,7 @@ html.intro .hero-name p{animation:introFade .6s 1s both}
 .has-thumb>button,.has-thumb>a{position:relative;z-index:1}
 .sl-thumb{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--accent-fill);box-shadow:0 2px 8px color-mix(in srgb, var(--accent) 45%, transparent);pointer-events:none;opacity:0}
 .sl-thumb.live{transition:transform .32s cubic-bezier(.3,.9,.3,1),width .32s cubic-bezier(.3,.9,.3,1),height .2s,opacity .2s}
-.lang.has-thumb button[aria-pressed="true"],.insp-tabgroup.has-thumb .tab.on,.filt-group.has-thumb .filt[aria-pressed="true"]{background:none;box-shadow:none}
-.workspaces.has-thumb a.on::after{display:none}
-.workspaces .sl-thumb{height:3px!important;border-radius:3px 3px 0 0;background:var(--accent);box-shadow:none}
+.insp-tabgroup.has-thumb .tab.on,.filt-group.has-thumb .filt[aria-pressed="true"]{background:none;box-shadow:none}
 /* 6. выбранная работа «падает» на дорожку, главы выстраиваются каскадом, волна прорисовывается */
 .clip.in-drop{animation:clipDrop .5s cubic-bezier(.2,.9,.25,1.2) both}
 @keyframes clipDrop{0%{opacity:0;transform:translateY(-22px) scale(1.03)}55%{opacity:1}100%{transform:none}}
@@ -458,11 +501,7 @@ html.intro .hero-name p{animation:introFade .6s 1s both}
   .tbtns{justify-self:center}
   #bBack,#bFwd,#durTc{display:none}
   .keys{display:none}
-  .panel{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 104px)}
-  .menubar{padding-block:8px;background:var(--bg);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-  .proj{font-size:12px}
-  .workspaces{gap:0}
-  .workspaces a{padding:5px 9px;font-size:12px}
+  .panel{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 78px)}
   .hero-name h1{font-size:26px}
 }
 @media (hover:none){.keys{display:none}}
@@ -741,25 +780,32 @@ html.cine .p-program.live{box-shadow:0 0 40px 2px color-mix(in srgb, var(--accen
   </div>
   <div class="boot-skip mono">click to skip</div>
 </div>
-<header class="menubar">
-  <div class="brand">
+<header class="menubar" id="hdr">
+  <div class="titlebar">
+    <div class="traffic">
+      <button class="tlt tlt-r" id="tlClose" data-tt="tlClose" title="Закрыть проект" aria-label="Закрыть проект"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5"/></svg></button>
+      <button class="tlt tlt-y" id="tlMin" data-tt="tlMin" title="Свернуть" aria-label="Свернуть"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.3 4h5.4"/></svg></button>
+      <button class="tlt tlt-g" id="tlFull" data-tt="tlFull" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 4h5M4 1.5v5"/></svg></button>
+    </div>
+    <div class="tb-title"><span class="tb-long">Premiere Pro 2026 — /Users/gennady/Projects/</span><span id="projName">Andreev_Portfolio_2026</span>.prproj *</div>
+  </div>
+  <div class="mbar">
     <span class="logo" id="initials" role="button" tabindex="0" aria-label="Дзынь!">ИФ</span>
-    <span class="proj"><b id="projName">Portfolio_2026</b>.prproj</span>
+    <nav class="menus" id="menus" role="menubar" data-ta="nav" aria-label="Меню"></nav>
+    <button class="mm-btn" id="mmBtn" aria-haspopup="true" aria-expanded="false" aria-controls="msheet"></button>
+    <div class="hlive">
+      <span class="rec" aria-hidden="true"><i></i>REC</span>
+      <span class="clock"><span id="clockT">00:00:00</span><span class="msk"> <span id="clockZ">МСК</span></span></span>
+      <span class="stat" id="stat" data-s="free"></span>
+    </div>
+    <div class="lang" role="group" aria-label="Язык / Language"><button data-lang="ru" aria-pressed="true">RU</button><span class="lsep" aria-hidden="true">|</span><button data-lang="en" aria-pressed="false">EN</button></div>
+    <button class="theme-tg" id="themeBtn" title="Светлая тема" aria-label="Светлая тема">
+      <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3.05 3.05l1.27 1.27M11.68 11.68l1.27 1.27M3.05 12.95l1.27-1.27M11.68 4.32l1.27-1.27"/></svg>
+      <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg>
+    </button>
+    <div class="mdrop" id="mdrop" role="menu" hidden></div>
+    <div class="msheet" id="msheet" role="menu" hidden></div>
   </div>
-  <nav class="workspaces" aria-label="Разделы" data-ta="nav">
-    <a href="#reel" class="on" data-t="navReel">Шоурил</a>
-    <a href="#works" data-t="navWorks">AI-работы</a>
-    <a href="#about" data-t="navAbout">Обо мне</a>
-    <a href="#contact" data-t="navContact">Контакты</a>
-  </nav>
-  <div class="lang" role="group" aria-label="Язык / Language">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.9 1.8 2.8 3.9 2.8 6.3S9.9 12.5 8 14.3M8 1.7C6.1 3.5 5.2 5.6 5.2 8s.9 4.5 2.8 6.3"/></svg><button data-lang="ru" aria-pressed="true">RU</button><button data-lang="en" aria-pressed="false">EN</button>
-  </div>
-  <button class="theme-tg" id="themeBtn" title="Светлая тема" aria-label="Светлая тема">
-    <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3.05 3.05l1.27 1.27M11.68 11.68l1.27 1.27M3.05 12.95l1.27-1.27M11.68 4.32l1.27-1.27"/></svg>
-    <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg>
-  </button>
-  <span class="fmt mono">1920×1080 · 30 fps</span>
 </header>
 
 <main class="ws">
@@ -896,6 +942,14 @@ html.cine .p-program.live{box-shadow:0 0 40px 2px color-mix(in srgb, var(--accen
     <button class="ib vw-btn vw-nav vw-next" id="vwNext" data-tt="next" title="Следующее" aria-label="Следующее"><svg viewBox="0 0 16 16"><path d="M5.5 2 4.1 3.4 8.7 8l-4.6 4.6L5.5 14l6-6z"/></svg></button>
   </div>
   <div class="vw-strip" id="vwStrip"></div>
+</div>
+<div class="kdlg" id="cdlg" hidden role="dialog" aria-modal="true" aria-labelledby="cdTitle" aria-describedby="cdText">
+  <div class="cd-win">
+    <div class="cd-ic" aria-hidden="true">Pr</div>
+    <h2 id="cdTitle"></h2>
+    <p id="cdText" data-t="cdText"></p>
+    <div class="cd-btns"><button class="cd-b" id="cdNo" data-t="cdNo">Не сохранять</button><button class="cd-b" id="cdCancel" data-t="cdCancel">Отмена</button><button class="cd-b pri" id="cdSave" data-t="cdSave">Сохранить</button></div>
+  </div>
 </div>
 <div class="kdlg" id="keysDlg" hidden role="dialog" aria-modal="true" aria-labelledby="kdTitle">
   <div class="kd-win">
@@ -1077,6 +1131,30 @@ const UI = {
     soundOn: "Sound on", viewsTitle: "Site views", openImages: "Open all images →", openFolder: "Folder · open →", allFolders: "All folders", close: "Close", prev: "Previous", next: "Next", soundOff: "Sound off", noFull: "Full screen isn't available", noVideo: "video not uploaded yet"
   }
 };
+Object.assign(UI.ru, {
+  tlClose: "Закрыть проект", tlMin: "Свернуть", tlFull: "На весь экран", menuAria: "Меню",
+  mnFile: "Файл", mnEdit: "Правка", mnClip: "Клип", mnSeq: "Последовательность", mnMarkers: "Маркеры", mnWindow: "Окно", mnHelp: "Справка",
+  miNew: "Новый проект…", miOpen: "Открыть проект…", miExport: "Экспорт ▸ Резюме (PDF)", miContact: "Контакты", miClose: "Закрыть проект",
+  miUndo: "Отменить «18 лет опыта»", miRedo: "Повторить", miKeys: "Сочетания клавиш…", miLang: "Язык", miRu: "Русский", miEn: "English", miTheme: "Тема", miDark: "Тёмная", miLight: "Светлая",
+  miPlay: "Воспроизвести", miPause: "Пауза", miHome: "В начало", miReel: "Шоурил", miWorks: "AI-работы",
+  miMon: "Монитор · шоурил", miProj: "Проект · AI-работы", miInfo: "Информация · обо мне", miMeta: "Метаданные", miScopes: "Lumetri Scopes", miWheels: "Color Wheels",
+  miAbout: "Обо мне", miCv: "Скачать резюме", miSecret: "🤫 Секреты…", miSecretTip: "Ищи сам",
+  cdTitle: "Сохранить изменения в «{p}» перед закрытием?", cdText: "Если не сохранить, изменения будут потеряны.", cdNo: "Не сохранять", cdCancel: "Отмена", cdSave: "Сохранить",
+  tSaved: "Проект сохранён", tNoClose: "Закрыть портфолио нельзя 🙂", tNoMin: "Свернуть не получится — это портфолио 🙂", tNoFs: "Полноэкранный режим здесь недоступен",
+  stWork: "Геннадий сейчас: на монтаже", stFree: "Геннадий сейчас: на связи", stSleep: "Геннадий сейчас: спит 😴", tzMsk: "МСК"
+});
+Object.assign(UI.en, {
+  tlClose: "Close project", tlMin: "Minimise", tlFull: "Full screen", menuAria: "Menu",
+  mnFile: "File", mnEdit: "Edit", mnClip: "Clip", mnSeq: "Sequence", mnMarkers: "Markers", mnWindow: "Window", mnHelp: "Help",
+  miNew: "New Project…", miOpen: "Open Project…", miExport: "Export ▸ CV (PDF)", miContact: "Contact", miClose: "Close Project",
+  miUndo: "Undo “18 years of experience”", miRedo: "Redo", miKeys: "Keyboard Shortcuts…", miLang: "Language", miRu: "Русский", miEn: "English", miTheme: "Theme", miDark: "Dark", miLight: "Light",
+  miPlay: "Play", miPause: "Pause", miHome: "Go to Start", miReel: "Showreel", miWorks: "AI works",
+  miMon: "Monitor · showreel", miProj: "Project · AI works", miInfo: "Info · about me", miMeta: "Metadata", miScopes: "Lumetri Scopes", miWheels: "Color Wheels",
+  miAbout: "About me", miCv: "Download CV", miSecret: "🤫 Secrets…", miSecretTip: "Find them yourself",
+  cdTitle: "Save changes to “{p}” before closing?", cdText: "Your changes will be lost if you don’t save them.", cdNo: "Don’t Save", cdCancel: "Cancel", cdSave: "Save",
+  tSaved: "Project saved", tNoClose: "Can't close a portfolio 🙂", tNoMin: "Can't minimise — it's a portfolio 🙂", tNoFs: "Full screen isn't available here",
+  stWork: "Gennady is: editing", stFree: "Gennady is: available", stSleep: "Gennady is: asleep 😴", tzMsk: "MSK"
+});
 let lang = (() => {
   if (/^#?en$/i.test(location.hash)) return "en";
   if (/^#?ru$/i.test(location.hash)) return "ru";
@@ -1873,37 +1951,34 @@ addEventListener("keydown", e => {
   else if (k === "arrowdown") { e.preventDefault(); setVol((vid.muted ? 0 : vid.volume) - .1); }
 });
 
-/* nav highlight */
-const navLinks = [...document.querySelectorAll(".workspaces a")];
-navLinks.forEach(a => a.addEventListener("click", e => {
-  const h = a.getAttribute("href");
-  navLinks.forEach(x => x.classList.toggle("on", x === a));
+/* переход к разделу: используют пункты меню шапки */
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goSection(h) {
   /* «Шоурил» и «AI-работы» без прокрутки открывают клип в мониторе и ставят на него плейхед */
   if (h === "#reel" || h === "#works") {
-    e.preventDefault();
     const target = h === "#works" ? seq.find(c => c.kind === "work") : seq[0];
     if (target) openClip(target);
     /* «AI-работы» — подсветить панель «Проект», как блоки «Обо мне» и «Контакты» */
     if (h === "#works") { const pnl = $("#works"); pnl.classList.remove("flash"); void pnl.offsetWidth; pnl.classList.add("flash"); }
     /* на телефоне, если монитор ушёл с экрана, — подкрутить к нему; на компьютере страница стоит на месте */
     const r = $("#reel").getBoundingClientRect(), top = $(".menubar").getBoundingClientRect().bottom;
-    if (matchMedia("(max-width:900px)").matches && (r.top < top - 4 || r.bottom > innerHeight + 4)) $("#reel").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (matchMedia("(max-width:900px)").matches && (r.top < top - 4 || r.bottom > innerHeight + 4)) $("#reel").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
   }
   /* «Обо мне» — к панели «Информация», панель подсвечивается так же, как блок контактов */
-  if (h === "#about") {
-    e.preventDefault(); setTab(false);
-    const pnl = $("#about"), r = pnl.getBoundingClientRect(), top = $(".menubar").getBoundingClientRect().bottom;
-    if (r.top < top - 4 || r.top > innerHeight * 0.5) pnl.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    pnl.classList.remove("flash"); void pnl.offsetWidth; pnl.classList.add("flash");
-  }
+  if (h === "#about") { setTab(false); revealPanel($("#about")); }
   /* «Контакты» — к блоку с Telegram, почтой, телефоном и резюме */
   if (h === "#contact") {
-    e.preventDefault(); setTab(false);
+    setTab(false);
     const blk = $("#contactBlock"); if (!blk) return;
-    blk.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    blk.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
     blk.classList.remove("flash"); void blk.offsetWidth; blk.classList.add("flash");
   }
-}));
+}
+function revealPanel(pnl) {
+  const r = pnl.getBoundingClientRect(), top = $(".menubar").getBoundingClientRect().bottom;
+  if (r.top < top - 4 || r.top > innerHeight * 0.5) pnl.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+  pnl.classList.remove("flash"); void pnl.offsetWidth; pnl.classList.add("flash");
+}
 
 /* real durations for uploaded videos */
 seq.forEach(c => {
@@ -2090,6 +2165,7 @@ function applyLang(next, save) {
   document.querySelectorAll("[data-ta]").forEach(n => n.setAttribute("aria-label", L(n.dataset.ta)));
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("#initials").textContent = tr(CFG.initials);
+  if (typeof renderChrome === "function") renderChrome();
   $("#bPlay").setAttribute("aria-label", L(playing ? "tPause" : "tPlay"));
   renderInspector(); layout(); renderBin(); queueScopes(); renderMeta();
   if (!$("#views").hidden) $("#views").title = L("viewsTitle");
@@ -2133,11 +2209,164 @@ function applyTheme(next, save) {
 }
 $("#themeBtn").onclick = () => applyTheme(ui === "light" ? "dark" : "light", true);
 
+/* ---------- шапка: заголовок окна macOS + меню Premiere Pro ---------- */
+const hdr = $("#hdr"), menusEl = $("#menus"), mdrop = $("#mdrop"), msheet = $("#msheet"), mmBtn = $("#mmBtn");
+const isMob = () => matchMedia("(max-width:900px)").matches;
+let openI = -1, sheetOpen = false;
+function menuDefs() {
+  const chk = (l, on, act, o) => ({ l, chk: !!on, act, ...o });
+  const it = (l, act, o) => ({ l, act, ...o }), sep = { sep: 1 }, lab = l => ({ lab: l });
+  const cvUrl = tr(CFG.cv), cv = { href: cvUrl, dl: cvUrl.split("/").pop() };
+  const ci = cur ? Math.max(-1, ...CFG.chapters.map((ch, k) => cur.kind === "reel" && t >= ch.t ? k : -1)) : -1;
+  return [
+    { k: "mnFile", items: [
+      it(L("miNew"), 0, { dis: 1 }), it(L("miOpen"), 0, { dis: 1 }), sep,
+      { l: L("miExport"), kbd: "⇧⌘E", ...cv }, it(L("miContact"), () => goSection("#contact")), sep,
+      it(L("miClose"), openCloseDlg, { kbd: "⌘W" })] },
+    { k: "mnEdit", items: [
+      it(L("miUndo"), 0, { dis: 1, kbd: "⌘Z" }), it(L("miRedo"), 0, { dis: 1, kbd: "⇧⌘Z" }), sep,
+      it(L("miKeys"), openKeys, { kbd: "?" }), sep,
+      lab(L("miLang")), chk(L("miRu"), lang === "ru", () => applyLang("ru", true)), chk(L("miEn"), lang === "en", () => applyLang("en", true)), sep,
+      lab(L("miTheme")), chk(L("miDark"), ui === "dark", () => applyTheme("dark", true)), chk(L("miLight"), ui === "light", () => applyTheme("light", true))] },
+    { k: "mnClip", items: seq.map(c => chk(nm(c), c === cur, () => openClip(c))) },
+    { k: "mnSeq", items: [
+      it(L(playing ? "miPause" : "miPlay"), togglePlay, { kbd: "Space" }), it(L("miHome"), () => setTime(0, true), { kbd: "Home" }), sep,
+      it(L("miReel"), () => goSection("#reel")), it(L("miWorks"), () => goSection("#works"))] },
+    { k: "mnMarkers", items: CFG.chapters.map((ch, i) => chk(`${ch.n} ${tr(ch)}`, i === ci, () => openClip(seq[0], ch.t))) },
+    { k: "mnWindow", items: [
+      it(L("miMon"), () => goSection("#reel")), it(L("miProj"), () => goSection("#works")), sep,
+      chk(L("miInfo"), !metaTab, () => goSection("#about")), chk(L("miMeta"), metaTab, () => { setTab(true); revealPanel($("#about")); }), sep,
+      chk(L("miScopes"), $("#wheels").hidden, () => { setScTab(false); revealPanel($(".p-scopes")); }), chk(L("miWheels"), !$("#wheels").hidden, () => { setScTab(true); revealPanel($(".p-scopes")); })] },
+    { k: "mnHelp", items: [
+      it(L("miAbout"), () => goSection("#about")), it(L("miContact"), () => goSection("#contact")), { l: L("miCv"), ...cv }, sep,
+      it(L("miSecret"), 0, { dis: 1, tip: L("miSecretTip") })] }
+  ];
+}
+function miEl(it) {
+  if (it.sep) { const d = el("div", "msep"); d.setAttribute("role", "separator"); return d; }
+  if (it.lab) { const d = el("div", "mlab", it.lab); d.setAttribute("role", "none"); return d; }
+  const b = el(it.href ? "a" : "button", "mi"); if (!it.href) b.type = "button"; else { b.href = it.href; b.setAttribute("download", it.dl); }
+  b.tabIndex = -1; b.setAttribute("role", it.chk === undefined ? "menuitem" : "menuitemcheckbox");
+  const ck = el("span", "ck", it.chk ? "✓" : ""); ck.setAttribute("aria-hidden", "true"); b.append(ck, el("span", "l", it.l));
+  if (it.kbd) b.append(el("span", "k", it.kbd));
+  if (it.chk !== undefined) b.setAttribute("aria-checked", !!it.chk);
+  if (it.dis) { b.classList.add("dis"); b.setAttribute("aria-disabled", "true"); if (it.tip) b.title = it.tip; }
+  b.addEventListener("click", e => { if (it.dis) { e.preventDefault(); return; } closeMenus(false); if (it.act) it.act(); });
+  b.addEventListener("mouseenter", () => { if (!it.dis) b.focus({ preventScroll: true }); });
+  return b;
+}
+const menuItems = () => [...(sheetOpen ? msheet : mdrop).querySelectorAll(".mi:not(.dis)")];
+function renderChrome() {
+  const defs = menuDefs();
+  menusEl.textContent = "";
+  defs.forEach((d, i) => {
+    const b = el("button", "mt", L(d.k)); b.type = "button"; b.setAttribute("role", "menuitem"); b.setAttribute("aria-haspopup", "menu");
+    b.setAttribute("aria-expanded", i === openI); b.tabIndex = i === 0 ? 0 : -1;
+    b.onclick = () => openI === i ? closeMenus(false) : openMenu(i);
+    b.onmouseenter = () => { if (openI >= 0 && openI !== i) openMenu(i); };
+    menusEl.append(b);
+  });
+  mmBtn.textContent = "☰ " + L(defs[0].k); mmBtn.setAttribute("aria-label", L("menuAria") + ": " + L(defs[0].k));
+  $("#projName").textContent = CFG.project;
+  $("#cdTitle").textContent = L("cdTitle").replace("{p}", CFG.project + ".prproj");
+  if (openI >= 0) fillDrop(); if (sheetOpen) fillSheet();
+  tickLive();
+}
+function fillDrop() {
+  const d = menuDefs()[openI]; mdrop.textContent = ""; mdrop.setAttribute("aria-label", L(d.k)); d.items.forEach(x => mdrop.append(miEl(x)));
+  const b = menusEl.children[openI], h = hdr.getBoundingClientRect(), r = b.getBoundingClientRect();
+  mdrop.hidden = false; mdrop.style.top = ($(".mbar").getBoundingClientRect().bottom - h.top) + "px";
+  mdrop.style.left = Math.max(0, Math.min(r.left - h.left, h.width - mdrop.offsetWidth - 4)) + "px";
+}
+function fillSheet() {
+  msheet.textContent = ""; menuDefs().forEach(d => { const g = el("div"); g.setAttribute("role", "group"); const h = el("h3", "", L(d.k)); h.setAttribute("aria-hidden", "true"); g.setAttribute("aria-label", L(d.k)); g.append(h); d.items.forEach(x => g.append(miEl(x))); msheet.append(g); });
+}
+function openMenu(i, focusFirst) {
+  if (isMob()) return; closeSheet(); openI = i; fillDrop();
+  [...menusEl.children].forEach((b, k) => b.setAttribute("aria-expanded", k === i));
+  if (focusFirst) menuItems()[0]?.focus({ preventScroll: true });
+}
+function closeSheet() { sheetOpen = false; msheet.hidden = true; mmBtn.setAttribute("aria-expanded", "false"); }
+function closeMenus(refocus) {
+  const had = openI >= 0, sh = sheetOpen, i = openI;
+  openI = -1; mdrop.hidden = true; closeSheet();
+  [...menusEl.children].forEach(b => b.setAttribute("aria-expanded", "false"));
+  if (refocus) (sh ? mmBtn : menusEl.children[i])?.focus();
+}
+mmBtn.onclick = () => { if (sheetOpen) closeMenus(false); else { closeMenus(false); sheetOpen = true; fillSheet(); msheet.hidden = false; mmBtn.setAttribute("aria-expanded", "true"); } };
+addEventListener("pointerdown", e => { if ((openI >= 0 || sheetOpen) && !e.target.closest("#menus,#mdrop,#msheet,#mmBtn")) closeMenus(false); }, true);
+matchMedia("(max-width:900px)").addEventListener("change", () => closeMenus(false));
+/* клавиатура меню: перехват в фазе capture, чтобы стрелки не листали кадры/громкость, а буквы без меню шли в пасхалки как раньше */
+addEventListener("keydown", e => {
+  const k = e.key, tgt = e.target, onTitle = tgt.classList?.contains("mt"), open = openI >= 0 || sheetOpen;
+  if (!open && !onTitle) return;
+  const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+  if (open && k === "Escape") { stop(); closeMenus(true); return; }
+  if (open && k === "Tab") { closeMenus(false); return; }
+  const titles = [...menusEl.children], ti = titles.indexOf(tgt), cn = openI >= 0 ? openI : ti;
+  if (k === "ArrowLeft" || k === "ArrowRight") {
+    if (sheetOpen || !(open || onTitle) || cn < 0) return; stop();
+    const n = (cn + (k === "ArrowRight" ? 1 : -1) + titles.length) % titles.length;
+    if (openI >= 0) { openMenu(n, true); } else { titles.forEach(b => b.tabIndex = -1); titles[n].tabIndex = 0; titles[n].focus(); }
+    return;
+  }
+  if (k === "ArrowDown" || k === "ArrowUp" || k === "Home" || k === "End") {
+    if (!open) { if (onTitle && (k === "ArrowDown" || k === "ArrowUp")) { stop(); openMenu(ti, true); } return; }
+    stop(); const its = menuItems(); if (!its.length) return;
+    const i = its.indexOf(document.activeElement);
+    its[k === "Home" ? 0 : k === "End" ? its.length - 1 : k === "ArrowDown" ? (i + 1) % its.length : (i <= 0 ? its.length - 1 : i - 1)].focus({ preventScroll: false });
+  }
+}, true);
+
+/* ---------- светофор: на весь экран / «свернуть» / закрыть ---------- */
+$("#tlFull").onclick = () => {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => toast(L("tNoFs")));
+    else toast(L("tNoFs"));
+  } catch { toast(L("tNoFs")); }
+};
+let minBusy = false;
+$("#tlMin").onclick = () => {
+  toast(L("tNoMin"));
+  if (minBusy || reduceMotion()) return; minBusy = true;
+  const parts = [...document.querySelectorAll("body > main, body > footer")];
+  const origin = p => `50% ${innerHeight - p.getBoundingClientRect().top}px`;
+  const run = (p, kf, o) => p.animate(kf, { fill: "forwards", ...o }).finished;
+  Promise.all(parts.map(p => { p.style.transformOrigin = origin(p); return run(p, [{ transform: "none", opacity: 1 }, { transform: "translateY(18vh) scale(.14)", opacity: 0 }], { duration: 480, easing: "cubic-bezier(.5,0,.8,.4)" }); }))
+    .then(() => Promise.all(parts.map(p => run(p, [{ transform: "translateY(18vh) scale(.14)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, easing: "cubic-bezier(.2,1.5,.4,1)" }))))
+    .catch(() => {}).finally(() => { parts.forEach(p => { p.getAnimations().forEach(a => a.cancel()); p.style.transformOrigin = ""; }); minBusy = false; });
+};
+const cdlg = $("#cdlg"); let cdFocus = null;
+function openCloseDlg() { cdFocus = document.activeElement; cdlg.hidden = false; document.body.style.overflow = "hidden"; $("#cdSave").focus(); }
+function closeCloseDlg() { cdlg.hidden = true; if ($("#viewer").hidden) document.body.style.overflow = ""; cdFocus?.focus?.(); }
+$("#tlClose").onclick = openCloseDlg;
+$("#cdCancel").onclick = closeCloseDlg;
+$("#cdNo").onclick = () => { closeCloseDlg(); toast(L("tNoClose")); };
+$("#cdSave").onclick = () => { closeCloseDlg(); toast(L("tSaved")); };
+cdlg.addEventListener("click", e => { if (e.target === cdlg) closeCloseDlg(); });
+addEventListener("keydown", e => {
+  if (cdlg.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); closeCloseDlg(); }
+  else if (e.key === "Tab") { e.preventDefault(); const b = [...cdlg.querySelectorAll("button")], i = b.indexOf(document.activeElement); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); }
+  e.stopImmediatePropagation();
+}, true);
+
+/* ---------- живая строка: REC, московское время, чем занят Геннадий ---------- */
+const mskFmt = (() => { try { return new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Moscow", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }); } catch { return null; } })();
+function tickLive() {
+  if (!mskFmt) return;
+  const p = {}; mskFmt.formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+  const h = +p.hour, wd = !/^(Sat|Sun)$/.test(p.weekday);
+  $("#clockT").textContent = `${p.hour}:${p.minute}:${p.second}`; $("#clockZ").textContent = L("tzMsk");
+  const s = wd && h >= 10 && h < 19 ? "work" : h >= 8 && h < 23 ? "free" : "sleep", st = $("#stat");
+  st.dataset.s = s; st.textContent = L(s === "work" ? "stWork" : s === "free" ? "stFree" : "stSleep");
+}
+setInterval(tickLive, 1000);
+
 applyLang(lang, false); applyTheme(ui, false); setTime(0); requestAnimationFrame(frame);
-slideThumb($(".lang"), 'button[aria-pressed="true"]');
 slideThumb($(".insp-tabgroup"), ".tab.on");
 slideThumb($(".filt-group"), '.filt[aria-pressed="true"]');
-slideThumb($(".workspaces"), "a.on", a => ({ x: a.offsetLeft + 10, y: a.offsetTop + a.offsetHeight + (matchMedia("(max-width:900px)").matches ? -3 : 8), w: Math.max(8, a.offsetWidth - 20), h: 3 }));
 </script>
 
 </body>
