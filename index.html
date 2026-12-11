@@ -281,6 +281,12 @@ button.tab:not(.on):hover{color:var(--fg)}
 .copy-row .ib.cp:hover{background:color-mix(in srgb, var(--accent) 22%, var(--panel))}
 
 /* program monitor */
+.clip-case{margin:0;padding:12px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.45}
+.clip-case[hidden]{display:none}
+.clip-case dt{color:var(--tc);font-weight:700}
+.clip-case dd{margin:4px 0 0;color:var(--fg)}
+@media (max-width:640px){.clip-case{grid-template-columns:1fr;gap:8px}}
+
 .monitor{background:color-mix(in srgb, var(--well) 75%, transparent);padding:clamp(8px,1.4vw,16px);display:grid;place-items:center}
 /* клик по картинке — пауза/плей, как в веб-плеерах; по центру коротко мигает значок */
 .screen{cursor:pointer}
@@ -816,6 +822,11 @@ html.cine .p-program.live{box-shadow:0 0 40px 2px color-mix(in srgb, var(--accen
       </span>
     </div>
     <div class="keys"><span><kbd data-t="kSpace">Пробел</kbd> <span data-t="kPlay">плей/пауза</span></span><span><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <span data-t="kShuttle">шаттл</span></span><span><kbd>PgUp</kbd> <kbd>PgDn</kbd> <span data-t="kClip">пред./след. работа</span></span><span><kbd>←</kbd> <kbd>→</kbd> <span data-t="kFrame">по кадрам</span></span><span><kbd>↑</kbd> <kbd>↓</kbd> <span data-t="kVol">громкость</span></span><button class="keys-help" id="keysBtn" type="button" data-tt="kHelp" title="Все сочетания клавиш (?)" aria-label="Все сочетания клавиш"><kbd>?</kbd> <span data-t="kAll">все клавиши</span></button></div>
+    <dl class="clip-case" id="clipCase" hidden>
+      <div><dt data-t="caseBrief">Задача</dt><dd id="caseBrief"></dd></div>
+      <div><dt data-t="caseRole">Моя роль</dt><dd id="caseRole"></dd></div>
+      <div><dt data-t="caseResult">Результат</dt><dd id="caseResult"></dd></div>
+    </dl>
   </section>
 
   <section class="panel p-timeline" aria-label="Таймлайн" data-ta="timeline">
@@ -1001,21 +1012,37 @@ const CFG = {
         year: "2026", codec: "H.264 · AAC", res: "992×432", fps: 24
       } },
     { name: "Pink_Heist.mp4", type: "video", src: "media/pink_heist.mp4", poster: "media/pink_heist.jpg", dur: 60, note: { ru: "AI-фильм · экшн", en: "AI short film · action" },
+      caseStudy: {
+        brief: { ru: "Рассказать историю ночного налёта на инкассаторский фургон и полицейской погони в стилистике уличных гонок. Уложить действие в минуту и сохранить узнаваемость Ники в разных планах.",
+                  en: "Tell the story of a nighttime raid on an armoured cash truck and the police chase that follows, in the style of a street-racing film. Fit the action into a minute and keep Nika recognisable across shots." },
+        role: { ru: "Написал сценарий, подготовил ключевые кадры с помощью Soul ID для сохранения внешности героини и сгенерировал два фрагмента в MAGI-2. Смонтировал погоню и сделал анимационную графику.",
+                  en: "I wrote the script, used Soul ID to keep Nika consistent across keyframes, and generated two sequences in MAGI-2. I edited the chase and created the motion graphics." },
+        result: { ru: "Готовый 60-секундный фильм. Два 30-секундных фрагмента состыкованы через общий кадр, чтобы движение продолжалось через склейку.",
+                  en: "A finished 60-second film. The two 30-second sequences share a frame at the join so movement carries across the cut." }
+      },
       meta: {
         title: "Pink Heist", sub: { ru: "AI-экшн с персонажем Ника", en: "AI action short starring Nika" },
-        text: { ru: "Минутный экшн в духе уличных гонок: ночной налёт на инкассаторский фургон и погоня. Сценарий, ключевые кадры с сохранением персонажа (Soul ID), две генерации по 30 с в MAGI-2, склеенные через общий кадр, монтаж и моушн-графика в Remotion.",
-                en: "A one-minute street-racing action short: a night raid on an armoured cash truck and a police chase. Script, character-consistent keyframes (Soul ID), two 30 s MAGI-2 generations joined through a shared frame, editing and motion graphics in Remotion." },
+        text: { ru: "Минутный экшн в духе уличных гонок: ночной налёт на инкассаторский фургон и погоня. Сценарий, ключевые кадры с сохранением персонажа (Soul ID), две генерации по 30 с в MAGI-2, склеенные через общий кадр, монтаж и моушн-графика.",
+                en: "A one-minute street-racing action short: a night raid on an armoured cash truck and a police chase. Script, character-consistent keyframes (Soul ID), two 30 s MAGI-2 generations joined through a shared frame, editing and motion graphics." },
         role: { ru: "AI Creator, режиссёр монтажа", en: "AI Creator, editor" },
-        tools: "Higgsfield Soul, MAGI-2, Premiere Pro, Remotion",
+        tools: "Higgsfield Soul, MAGI-2, Premiere Pro",
         year: "2026", codec: "H.264 · AAC", res: "1920×1080", fps: 25
       } },
-    { name: "Nika_Teaser.mp4", type: "video", src: "media/nika_teaser.mp4", poster: "media/nika_teaser.jpg", dur: 17, note: { ru: "Тизер AI-персонажа", en: "AI character teaser" },
+    { name: "Nika_Teaser.mp4", type: "video", src: "media/nika_teaser.mp4", poster: "media/nika_teaser.jpg", dur: 17, note: { ru: "Тизер AI-проекта под NDA", en: "AI project teaser under NDA" },
+      caseStudy: {
+        brief: { ru: "Показать 19 образов Ники в коротком вертикальном тизере. Менять образы и локации, удерживая лицо в одной точке кадра, чтобы зритель узнавал героиню при каждом переходе.",
+                  en: "Show 19 looks for Nika in a short vertical teaser. Hold her face at the same point in the frame so she stays recognisable as the looks and locations change." },
+        role: { ru: "Сгенерировал 19 образов Ники и видео для тизера. Отследил лицо и выровнял кадрирование скриптом. Смонтировал морф-переходы и изменения скорости, скорректировал цвет по сценам и добавил графику.",
+                  en: "I generated Nika’s 19 looks and the video footage for the teaser. I tracked her face, aligned the framing with a script, edited the morph transitions and speed changes, graded each scene and added graphics." },
+        result: { ru: "17-секундный вертикальный тизер проекта под NDA. Это единственный формат, в котором я могу показать работу публично.",
+                  en: "A 17-second vertical teaser for a project under NDA. This is the only version I can share publicly." }
+      },
       meta: {
         title: "Nika · 19 Looks", sub: { ru: "Вертикальный тизер AI-персонажа", en: "Vertical AI character teaser" },
-        text: { ru: "19 образов одного AI-персонажа: лицо зафиксировано в одной точке кадра, а локации меняются вокруг. Трекинг лица и рефрейм скриптом, морф-переходы, рампы скорости, цвет по сценам и графика — в Remotion.",
-                en: "19 looks of one AI character: the face stays locked in one spot while the locations change around her. Face tracking and reframing by script, morph transitions, speed ramps, per-scene grading and graphics in Remotion." },
+        text: { ru: "19 образов одного AI-персонажа: лицо зафиксировано в одной точке кадра, а локации меняются вокруг. Трекинг лица и рефрейм скриптом, морф-переходы, рампы скорости, цвет по сценам и графика.",
+                en: "19 looks of one AI character: the face stays locked in one spot while the locations change around her. Face tracking and reframing by script, morph transitions, speed ramps, per-scene grading and graphics." },
         role: { ru: "AI Creator, режиссёр монтажа", en: "AI Creator, editor" },
-        tools: "Higgsfield Soul, Kling, Premiere Pro, Remotion",
+        tools: "Higgsfield Soul, Kling, Premiere Pro",
         year: "2026", codec: "H.264 · AAC", res: "720×1280", fps: 24
       } }
   ],
@@ -1080,6 +1107,7 @@ const UI = {
   }
 };
 Object.assign(UI.ru, {
+  caseBrief: "Задача", caseRole: "Моя роль", caseResult: "Результат",
   heroContact: "Связаться", heroCV: "Резюме · PDF", watchReel: "Смотреть шоурил", seconds: "сек",
   tlClose: "Закрыть проект", tlMin: "Свернуть", tlFull: "На весь экран", menuAria: "Меню",
   mnFile: "Файл", mnEdit: "Правка", mnClip: "Клип", mnSeq: "Последовательность", mnMarkers: "Маркеры", mnWindow: "Окно", mnHelp: "Справка",
@@ -1092,6 +1120,7 @@ Object.assign(UI.ru, {
   tSaved: "Проект сохранён", tNoClose: "Закрыть портфолио нельзя 🙂", tNoMin: "Свернуть не получится — это портфолио 🙂", tNoFs: "Полноэкранный режим здесь недоступен",
 });
 Object.assign(UI.en, {
+  caseBrief: "Brief", caseRole: "My role", caseResult: "Result",
   heroContact: "Get in touch", heroCV: "CV · PDF", watchReel: "Watch showreel", seconds: "sec",
   tlClose: "Close project", tlMin: "Minimise", tlFull: "Full screen", menuAria: "Menu",
   mnFile: "File", mnEdit: "Edit", mnClip: "Clip", mnSeq: "Sequence", mnMarkers: "Markers", mnWindow: "Window", mnHelp: "Help",
@@ -1431,6 +1460,13 @@ function openClip(c, at = 0) {
   cur = c; t = 0; layout(); showClip(c); setTime(at, true);
 }
 function showClip(c) {
+  const study = c.caseStudy;
+  $("#clipCase").hidden = !study;
+  if (study) {
+    $("#caseBrief").textContent = tr(study.brief);
+    $("#caseRole").textContent = tr(study.role);
+    $("#caseResult").textContent = tr(study.result);
+  }
   updatePlayButton();
   queueScopes(); $("#screen").classList.toggle("no-pp", !c.src || c.type === "image");
   if (metaTab) setTimeout(renderMeta);
