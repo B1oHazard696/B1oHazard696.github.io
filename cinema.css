@@ -1,0 +1,29 @@
+header .actions{display:flex;align-items:center;gap:20px}
+.lang{font:13px monospace;letter-spacing:.08em;border-bottom:2px solid var(--a);padding:8px 0}
+@media(max-width:680px){header nav{display:none}header .actions{gap:14px}.logo img{width:50px}}
+dialog{width:min(1120px,96vw);padding:0;border:1px solid #343434;background:#101111;max-height:96dvh}
+dialog::backdrop{background:#000e;backdrop-filter:blur(10px)}
+dialog .row,dialog p{padding:10px 20px;margin:0}
+dialog p{padding-bottom:18px;font-size:15px;max-width:85ch}
+dialog b{font-size:20px;letter-spacing:-.03em}
+dialog small{color:var(--a);margin-right:12px}
+.stage{background:#000;position:relative;isolation:isolate}
+.stage video{width:100%;height:min(54vw,64dvh);max-height:none;object-fit:contain;margin:0;cursor:pointer}
+.stage:fullscreen video{height:100dvh}
+.stage:fullscreen .controls{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#000e);padding-top:45px}
+.controls{padding:0 16px 6px;background:#101111;transition:opacity .2s}
+.stage.idle{cursor:none}
+.stage.idle video{cursor:none}
+.stage.idle .controls:not(:focus-within){opacity:0}
+.tools{display:flex;align-items:center;gap:6px}
+.tools button,dialog .row button{width:40px;height:40px;display:grid;place-items:center}
+.tools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.tools time{margin-right:auto;font:13px monospace;font-variant-numeric:tabular-nums}
+.track{position:relative;height:24px;display:flex;align-items:center}
+.track input{width:100%;margin:0;height:24px;appearance:none;background:linear-gradient(to right,var(--a) var(--progress,0%),#484848 0) center/100% 4px no-repeat;cursor:pointer;accent-color:var(--a)}
+.track input::-webkit-slider-thumb{appearance:none;background:var(--a);width:13px;height:13px;border-radius:100%}
+.track output{position:absolute;bottom:26px;pointer-events:none;transform:translateX(-50%);width:160px;height:90px;background-color:black;box-shadow:0 0 0 1px #fff5;display:none;text-align:center;padding-top:68px;font:12px monospace;text-shadow:0 1px 3px black}
+.track:hover output{display:block}
+.tools button:focus-visible,.track input:focus-visible{outline:2px solid var(--a)}
+@media(max-width:600px){.controls{padding:0 5px 5px}.tools{gap:0}.tools button{width:34px}.tools time{font-size:10px}.track{margin:0 10px}.stage.vertical video{height:55dvh}dialog p{font-size:13px}dialog .row,dialog p{padding:8px 12px}}
+@media(hover:none){.track:hover output{display:none}}
